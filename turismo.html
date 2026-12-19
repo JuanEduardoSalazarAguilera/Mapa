@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Turismo y Patrimonio</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 26px 34px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        .header-sec {
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+            margin-bottom: 18px;
+        }
+        .header-sec h2 { margin: 0; font-size: 23px; color: #0f172a; }
+        .header-sec p { margin: 4px 0 0; color: #64748b; font-size: 13.5px; }
+        .filtros {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-filtro {
+            padding: 7px 15px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            cursor: pointer;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            transition: all 0.2s;
+        }
+        .btn-filtro:hover, .btn-filtro.activo {
+            background: #0f172a;
+            color: #fbbf24;
+            border-color: #0f172a;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.25s, box-shadow 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+        }
+        .card-banner {
+            height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 18px;
+            color: #ffffff;
+            font-size: 30px;
+        }
+        .tag-pais {
+            background: rgba(15, 23, 42, 0.45);
+            backdrop-filter: blur(4px);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 12px;
+            letter-spacing: 0.6px;
+        }
+        .card-body {
+            padding: 16px 18px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-body h3 { margin: 0 0 8px; font-size: 16.5px; color: #0f172a; }
+        .card-body p { margin: 0 0 12px; font-size: 13px; color: #475569; line-height: 1.55; }
+        .meta-tag {
+            font-size: 11px;
+            font-weight: 700;
+            color: #0284c7;
+            background: #e0f2fe;
+            padding: 3px 9px;
+            border-radius: 6px;
+            align-self: flex-start;
+        }
+        .footer-autor {
+            margin-top: 22px;
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .footer-autor strong { color: #0f172a; }
+    </style>
+</head>
+<body>
+    <div class="header-sec">
+        <h2>🏛️ Patrimonio Natural y Cultural de América</h2>
+        <p>Explora sitios declarados Patrimonio de la Humanidad por la UNESCO en distintas subregiones</p>
+    </div>
+
+    <div class="filtros">
+        <button class="btn-filtro activo" onclick="filtrar('todos', this)">Todos los Destinos (6)</button>
+        <button class="btn-filtro" onclick="filtrar('norte', this)">América del Norte</button>
+        <button class="btn-filtro" onclick="filtrar('sur', this)">América del Sur</button>
+    </div>
+
+    <div class="grid" id="destinos-grid">
+        <div class="card" data-region="sur">
+            <div class="card-banner" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
+                <span>🐢</span><span class="tag-pais">ECUADOR</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Islas Galápagos</h3>
+                    <p>Archipiélago volcánico en el océano Pacífico célebre por sus especies endémicas y su papel clave en la teoría de la evolución.</p>
+                </div>
+                <span class="meta-tag">Patrimonio Natural • 1978</span>
+            </div>
+        </div>
+
+        <div class="card" data-region="sur">
+            <div class="card-banner" style="background: linear-gradient(135deg, #15803d, #166534);">
+                <span>🏔️</span><span class="tag-pais">PERÚ</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Santuario de Machu Picchu</h3>
+                    <p>Ciudadela inca del siglo XV construida sobre los Andes orientales a 2,430 metros sobre el nivel del mar.</p>
+                </div>
+                <span class="meta-tag">Patrimonio Mixto • 1983</span>
+            </div>
+        </div>
+
+        <div class="card" data-region="norte">
+            <div class="card-banner" style="background: linear-gradient(135deg, #dc2626, #991b1b);">
+                <span>🏛️</span><span class="tag-pais">MÉXICO</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Chichén Itzá</h3>
+                    <p>Centro ceremonial de la civilización maya en la península de Yucatán, famoso por la pirámide de Kukulkán.</p>
+                </div>
+                <span class="meta-tag">Patrimonio Cultural • 1988</span>
+            </div>
+        </div>
+
+        <div class="card" data-region="norte">
+            <div class="card-banner" style="background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+                <span>🌊</span><span class="tag-pais">CANADÁ / EE. UU.</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Cataratas del Niágara</h3>
+                    <p>Sistema de tres caídas de agua con el mayor caudal volumétrico de América del Norte entre Ontario y Nueva York.</p>
+                </div>
+                <span class="meta-tag">Reserva Hidrológica</span>
+            </div>
+        </div>
+
+        <div class="card" data-region="sur">
+            <div class="card-banner" style="background: linear-gradient(135deg, #0ea5e9, #0284c7);">
+                <span>🧊</span><span class="tag-pais">ARGENTINA</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Glaciar Perito Moreno</h3>
+                    <p>Masa de hielo continental de 250 km² ubicada en el Parque Nacional Los Glaciares, en la Patagonia austral.</p>
+                </div>
+                <span class="meta-tag">Patrimonio Natural • 1981</span>
+            </div>
+        </div>
+
+        <div class="card" data-region="sur">
+            <div class="card-banner" style="background: linear-gradient(135deg, #65a30d, #3f6212);">
+                <span>🌴</span><span class="tag-pais">BRASIL</span>
+            </div>
+            <div class="card-body">
+                <div>
+                    <h3>Río de Janeiro y Corcovado</h3>
+                    <p>Paisaje cultural carioca entre las montañas del Parque Nacional de Tijuca y la bahía de Guanabara.</p>
+                </div>
+                <span class="meta-tag">Paisaje Cultural • 2012</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-autor">
+        Hecho Por <strong>Luciano Caleb Montalvo Martínez</strong> • Curso: <strong>9no "G"</strong>
+    </div>
+
+    <script>
+        function filtrar(region, btn) {
+            document.querySelectorAll('.btn-filtro').forEach(b => b.classList.remove('activo'));
+            btn.classList.add('activo');
+            document.querySelectorAll('.card').forEach(card => {
+                card.style.display = (region === 'todos' || card.dataset.region === region) ? 'flex' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>

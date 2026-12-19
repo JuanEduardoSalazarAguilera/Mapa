@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cabecera</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 28px;
+            height: 100vh;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(90deg, #0f172a 0%, #1e293b 65%, #0f172a 100%);
+            border-bottom: 2px solid #f59e0b;
+            color: #ffffff;
+            box-sizing: border-box;
+        }
+        .titulo-grupo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .pulso {
+            width: 10px;
+            height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+        h1 {
+            margin: 0;
+            font-size: 17px;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: #f8fafc;
+        }
+        h1 span {
+            color: #fbbf24;
+        }
+        .autor-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            padding: 6px 14px;
+            border-radius: 24px;
+            font-size: 12px;
+        }
+        .autor-pill strong {
+            color: #fbbf24;
+            font-weight: 700;
+        }
+        .curso-tag {
+            background: #f59e0b;
+            color: #0f172a;
+            font-weight: 800;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+    </style>
+</head>
+<body>
+    <div class="titulo-grupo">
+        <div class="pulso"></div>
+        <h1>ATLAS CARTOGRÁFICO • <span>CONTINENTE AMERICANO</span></h1>
+    </div>
+    <div class="autor-pill">
+        <span>Hecho Por: <strong>Ing. Juan Eduardo Salazar Aguilera</strong></span>
+        <span class="curso-tag">Ciberseguridad</span>
+    </div>
+</body>
+</html>

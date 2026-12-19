@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Localización Geográfica</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 26px 34px;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+        .header-sec {
+            border-left: 5px solid #f59e0b;
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+        .header-sec h2 { margin: 0; color: #0f172a; font-size: 23px; }
+        .header-sec p { margin: 4px 0 0; color: #64748b; font-size: 13.5px; }
+        .intro-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+        .limites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .limite-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #0284c7;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+        }
+        .limite-card strong {
+            display: block;
+            color: #0284c7;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+        }
+        .tabla-card {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th {
+            background: #0f172a;
+            color: #f8fafc;
+            text-align: left;
+            padding: 13px 16px;
+            font-size: 12.5px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        td { padding: 13px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13.5px; }
+        tr:hover td { background-color: #f8fafc; }
+        .footer-autor {
+            margin-top: 22px;
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .footer-autor strong { color: #0f172a; }
+    </style>
+</head>
+<body>
+    <div class="header-sec">
+        <h2>🧭 Localización Geográfica y Límites de América</h2>
+        <p>Coordenadas extremas, fronteras oceánicas y división físico-política del continente</p>
+    </div>
+
+    <div class="intro-box">
+        América es el segundo continente más extenso de la Tierra (aprox. <strong>43.3 millones de km²</strong>). Se ubica íntegramente en el <strong>hemisferio occidental</strong> y se desarrolla de latitud norte a latitud sur a lo largo de más de <strong>14,000 km</strong>, atravesando todas las zonas climáticas del planeta (polar, templada y tropical).
+    </div>
+
+    <div class="limites-grid">
+        <div class="limite-card">
+            <strong>⬆️ Límite Norte</strong>
+            Océano Glacial Ártico, Cabo Morris Jesup (Groenlandia) y el estrecho de Bering.
+        </div>
+        <div class="limite-card">
+            <strong>⬇️ Límite Sur</strong>
+            Pasaje de Drake e Islas Diego Ramírez, punto de unión entre los océanos Pacífico y Atlántico.
+        </div>
+        <div class="limite-card">
+            <strong>➡️ Límite Este</strong>
+            Océano Atlántico, que la separa de los continentes europeo y africano.
+        </div>
+        <div class="limite-card">
+            <strong>⬅️ Límite Oeste</strong>
+            Océano Pacífico, que la separa de Asia y Oceanía.
+        </div>
+    </div>
+
+    <div class="tabla-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Subregión Geográfica</th>
+                    <th>Superficie</th>
+                    <th>Estados Soberanos</th>
+                    <th>Unidades Geomorfológicas Clave</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>América del Norte</strong></td>
+                    <td>24,709,000 km²</td>
+                    <td>3 países</td>
+                    <td>Montañas Rocosas, Grandes Llanuras, Escudo Canadiense</td>
+                </tr>
+                <tr>
+                    <td><strong>América Central y el Caribe</strong></td>
+                    <td>758,000 km²</td>
+                    <td>20 países</td>
+                    <td>Arco volcánico centroamericano y archipiélago de las Antillas</td>
+                </tr>
+                <tr>
+                    <td><strong>América del Sur</strong></td>
+                    <td>17,840,000 km²</td>
+                    <td>12 países</td>
+                    <td>Cordillera de los Andes, Cuenca Amazónica, Macizo Guayanés</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="footer-autor">
+        Hecho Por <strong>Luciano Caleb Montalvo Martínez</strong> • Curso: <strong>9no "G"</strong>
+    </div>
+</body>
+</html>
